@@ -145,3 +145,12 @@ Submit this alert through the dashboard to test the investigation.
 Developed as a practical demonstration for the Agentic AI Engineer Intern recruitment assessment at Xiarch Bharat Pvt. Ltd.
 
 The project demonstrates LLM-based reasoning, dynamic function calling, Python tool integration, and AI-assisted cybersecurity investigation.
+
+
+## Architecture
+
+The full architecture diagram and a plain-words explanation of each part is in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+In short: the user submits an alert on the Flask dashboard → `agent.py` sends it to Gemini → Gemini picks a tool (`lookup_ip` or `analyze_login_logs`) → the Python tool returns evidence from a simulated database → Gemini reasons over the evidence and writes the final investigation report, which is shown on the dashboard.
+
+The agent runs in a loop (max 5 turns) and is read-only — it investigates and reports, it never blocks an IP or changes a system.
